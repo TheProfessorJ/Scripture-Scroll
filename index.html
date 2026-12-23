@@ -2,68 +2,78 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Scripture Scroll</title>
-<meta name="description" content="Bible trivia and facts to scroll instead of social media.">
+<meta name="description" content="Bible trivia and facts to scroll instead of social media. A new set each day.">
 <meta name="apple-mobile-web-app-title" content="Scripture Scroll">
-<meta name="theme-color" content="#0b1730">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#c7def2">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Alegreya:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Alegreya:wght@800&display=swap">
 <style>
-:root{color-scheme:dark;--ink:#fff;--gold:#ffd166}
+:root{color-scheme:light;--bg:#d9e9f7;--bar:#c7def2;--btn:#c2d9ef;--ink:#1d2a44;--mute:#4a5872;--lab:#9a5b00;--gold:#ffd166}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:#10203a;color:var(--ink);font:500 17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow:hidden}
-button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px}
-button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#app{height:100%;max-width:520px;margin:auto;position:relative;display:flex;flex-direction:column;background:var(--bg)}
+.bar{background:var(--bar);border-bottom:1px solid #b3cfe8;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:12px;flex:none}
+.brand{margin:0;flex:1;font:800 22px/1.1 Alegreya,Georgia,serif}
+.icon{width:44px;height:44px;border-radius:22px;background:var(--btn);display:flex;align-items:center;justify-content:center;flex:none}
+.scroll{flex:1;min-height:0;overflow-y:auto}
+.pad{padding:20px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.hero{height:clamp(150px,30vh,260px);position:relative;overflow:hidden}
+.hero svg,.art svg{position:absolute;left:0;top:0;width:100%;height:calc(100% + 2px);display:block}
+.lab{margin:0;font-size:16px;font-weight:700;color:var(--lab)}
+h1{margin:0;font:800 34px/1.05 Alegreya,Georgia,serif}
+.pad p{margin:0}
+.mute{color:var(--mute)}
+.big{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:28px;background:var(--gold);color:#1b1503;font-size:20px;font-weight:800}
+.soft{min-height:52px;border-radius:14px;background:var(--btn);font-size:17px;font-weight:700;padding:8px 14px}
+.row2,.row3{display:grid;gap:10px}.row2{grid-template-columns:repeat(2,minmax(0,1fr))}.row3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{background:#fff;border:1px solid var(--btn);border-radius:14px;padding:10px 12px}
+.tile b{display:block;font-size:28px;line-height:1.1}.tile span{font-size:14px;color:var(--mute)}
+.cotd{width:100%;text-align:left;border-radius:16px;background:#ece9fb;padding:16px;display:flex;flex-direction:column;gap:4px}
+.cotd span{font-size:14px;font-weight:700;color:var(--lab)}.cotd strong{font:800 21px/1.15 Alegreya,Georgia,serif}
+.track{height:10px;border-radius:5px;background:#b9d3ea;overflow:hidden}.track i{display:block;height:100%;background:#e8a317}
+.note{font-size:14px;color:#5f6c85}
+.list{display:flex;flex-direction:column;gap:8px}
+.list button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:#fff;border:1px solid var(--btn);border-radius:14px;min-height:56px;padding:8px 16px;font-weight:700}
+.list button span{font-weight:500;color:var(--mute);font-size:15px}
+.textlink{align-self:center;background:none;color:var(--lab);font-weight:700;text-decoration:underline;min-height:44px;padding:0 12px}
+.prog{flex:1;display:flex;flex-direction:column;gap:6px}.prog>div{display:flex;justify-content:space-between;font-size:15px}.prog .track{height:8px}
+#feed{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+#feed::-webkit-scrollbar{display:none}
+.card{min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;background:#fbf4ea;color:#2e1f12}
+.art{flex:1 1 0;min-height:76px;position:relative;overflow:hidden}
+.txt{padding:16px 20px calc(14px + env(safe-area-inset-bottom))}
+.txt p{margin:0 0 8px}
+.kind{font-size:15px;font-weight:700;color:var(--lab);margin-bottom:4px!important}
+h2{margin:0 0 10px;font:800 clamp(23px,6.6vw,28px)/1.14 Alegreya,Georgia,serif;text-wrap:balance}
+.ref{font-weight:700;margin-bottom:2px!important}.ref a{color:#7a4a00;text-underline-offset:3px;display:inline-block;padding:6px 0}
+.pnote{font-size:15px;color:#6b5640}
+.opts{display:grid;gap:8px;margin-bottom:10px}
+.opts button{min-height:46px;border-radius:12px;background:#fff;border:1px solid #e7d6c0;padding:9px 14px;text-align:left;font-weight:700;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.opts button:disabled{cursor:default}
+.opts .tag{flex:none;font-size:14px}.opts .yes{background:#1f7a4a;border-color:#1f7a4a;color:#fff}
+.opts .no{background:#f6d9d4;border-color:#e3a79d;color:#7a1f16}
+.act{display:flex;gap:8px;margin-top:10px}
+.act button{min-height:46px;border-radius:23px;padding:0 20px;font-weight:700;background:#f0e2cf}
+.act button[aria-pressed=true]{background:var(--gold);color:#1b1503}
+.act .next{margin-left:auto;background:#2e1f12;color:#fff;font-weight:800}
+.endc{justify-content:center;gap:12px;padding:28px 24px;background:var(--bg);color:var(--ink)}
+.done{background:#fbeff3}.done .tile{border-color:#f0d3de}.done .soft{background:#f3dbe4}
+.sheet{position:absolute;inset:0;background:#1d2a4466;display:flex;align-items:flex-end;z-index:5}
+.sheet>div{width:100%;background:#fff;border-radius:20px 20px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.sheet p{margin:0}.sheet h2{margin:0}
+.warn{background:#f6d9d4!important;color:#7a1f16}
 </style>
 </head>
 <body>
-<style>
-#app{height:100%;max-width:500px;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr)}
-header{padding:10px 16px 8px;background:#0b1730}
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-h1{font:800 24px/1.1 Alegreya,Georgia,serif;margin:0}
-#score{font-size:15px}
-nav{display:flex;gap:6px;margin-top:6px}
-nav button{flex:1 1 auto;background:#22365c;border-radius:22px;padding:0 10px;font-size:16px}
-nav button[aria-pressed=true]{background:var(--gold);color:#1b1503;font-weight:700}
-#feed{overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
-#feed::-webkit-scrollbar{display:none}
-.card{min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;background:var(--c)}
-.art{flex:1 1 0;min-height:76px;position:relative;overflow:hidden}
-.art svg{position:absolute;left:0;top:0;width:100%;height:calc(100% + 2px);display:block}
-.txt{padding:16px 20px 12px}
-.kind{margin:0 0 4px;font-size:15px;font-weight:700;color:var(--gold)}
-h2{font:800 clamp(23px,6.6vw,30px)/1.14 Alegreya,Georgia,serif;margin:0 0 10px;text-wrap:balance}
-.txt p{margin:0 0 8px}
-.txt .ref{font-weight:700;margin-bottom:2px}
-.txt .note{font-size:15px;margin:0}
-.ref a{color:inherit;text-underline-offset:3px;display:inline-block;padding:6px 0}
-.ref a:focus-visible{outline:3px solid var(--gold)}
-.opts{display:grid;gap:8px;margin-bottom:10px}
-.opts button{background:#ffffff24;border-radius:12px;padding:9px 14px;text-align:left;font-weight:700;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.opts button:disabled{cursor:default}
-.opts .yes{background:#fff;color:#10203a}
-.opts .no{background:#0006}
-.act{display:flex;gap:8px;margin-top:10px}
-.act button{background:#0004;border-radius:22px;padding:0 18px;font-weight:700}
-.act button[aria-pressed=true]{background:var(--gold);color:#1b1503}
-.act .next{margin-left:auto;background:#fff;color:#10203a}
-.end{justify-content:center;padding:28px 24px}
-.end h2{font-size:36px}
-.end button{background:var(--gold);color:#1b1503;font-weight:700;border-radius:24px;padding:0 24px;margin-top:10px;align-self:start}
-@media(max-height:640px){body{font-size:16px}.art{min-height:60px}.txt{padding-top:10px}}
-</style>
-<div id="app">
-<header>
-<div class="top"><h1>Scripture Scroll</h1><span id="score" aria-live="polite"></span></div>
-<nav aria-label="Show"><button data-f="all">All</button><button data-f="quiz">Trivia</button><button data-f="fact">Facts</button><button data-f="saved">Bookmarked</button></nav>
-</header>
-<main id="feed" tabindex="0" aria-label="Bible trivia and facts"></main>
-</div>
+<div id="app" aria-live="polite"><p style="padding:24px">Loading…</p></div>
 <script>
 // The 91 pictures drawn after the first nine. A card's Picture name is looked up here.
 const drawn=(()=>{
@@ -182,6 +192,7 @@ teardrop:['#1c3a63',obj('#5a86b8','#7ca2ce','#1c3a63',P('M200 40q58 82 58 122a58
 };
 return {...A,...B};
 })();
+
 </script>
 <script>
 {
@@ -200,6 +211,7 @@ lion:['#5b3210',`<rect y="-100" width="400" height="500" fill="#2f1b0c"/><path d
 tree:['#14532d',`<rect y="-100" width="400" height="500" fill="#ffe08a"/><path d="M-10 230q120-50 220-10t200-16v200H-10z" fill="#4f9d4a"/><path d="M184 262q12-60-4-110l22 24 20-30q-14 60 4 116z" fill="#6b3a1e"/><circle cx="140" cy="116" r="54" fill="#2f8f4e"/><circle cx="262" cy="112" r="56" fill="#1f7340"/><circle cx="200" cy="78" r="62" fill="#38a35a"/><circle cx="196" cy="130" r="44" fill="#2f8f4e"/><g fill="#e4412e"><circle cx="150" cy="106" r="10"/><circle cx="208" cy="66" r="10"/><circle cx="262" cy="120" r="10"/><circle cx="196" cy="128" r="10"/></g><path d="M-10 262q130-30 230-4t190-10v150H-10z" fill="#14532d"/>`],
 lamp:['#5a2a00',`<rect y="-100" width="400" height="500" fill="#3a1a08"/><circle cx="268" cy="104" r="150" fill="#5e2d0c"/><circle cx="268" cy="104" r="96" fill="#8f4a12"/><circle cx="268" cy="104" r="54" fill="#d67d1e"/><path d="M268 44q36 46 16 78-16 20-32 0-18-30 16-78z" fill="#ffd166"/><path d="M268 80q16 24 8 40-8 10-16 0-8-16 8-40z" fill="#fff"/><path d="M84 176q60-34 130-12l58-34 18 14q-20 80-104 88h-44q-50-8-58-56z" fill="#d9703a"/><path d="M200 232q74-14 90-88l-18-14-14 8q-10 60-84 94z" fill="#a84c20"/><ellipse cx="160" cy="172" rx="30" ry="9" fill="#5a1c0a"/><path d="M90 184q-46-20-44 14t54 24" fill="none" stroke="#d9703a" stroke-width="13"/><path d="M-10 238h420v170H-10z" fill="#5a2a00"/>`]
 };
+
 const pic=n=>scenes[n]||(typeof drawn=='object'&&drawn[n])||scenes.scroll;
 // ---------- Content. Trivia: [id, picture, question, [right answer first, wrong, wrong], explanation, reference, optional link]
 const quiz=[
@@ -253,44 +265,129 @@ const facts=[
 ["f24", "palace", "A stone found in 1961 bears the name of Pontius Pilate.", "Found at Caesarea, it calls him prefect of Judea. That supports the Gospels, which name Pilate as the Roman governor who sentenced Jesus.", "Madain Project, “Pilate Stone”; Luke 3:1; 23:24", "https://madainproject.com/pilate_stone"],
 ["f25", "book-stack", "The first major book printed in Western Europe was a Bible.", "Johann Gutenberg printed about 180 copies in Latin, finished around 1455.", "Library of Congress, Gutenberg Bible exhibit", "https://www.loc.gov/exhibits/bibles/interactives/gutenberg/index.html"]
 ];
-// ---------- App ----------
+// ---------- Settings you can change ----------
+const PER_DAY=15;   // new cards in each day's set
+const MIN_LAST=8;   // a last set smaller than this joins the day before
+const SEC=14;       // seconds per card, for the time estimate
+// ---------- Days ----------
 const all={};
 quiz.forEach(([id,s,h,o,t,r,u],i)=>all[id]={id,s,h,t,r,u,quiz:1,o:o.map((_,k)=>(k+i*2+1)%3).map(k=>[k,o[k]])});
 facts.forEach(([id,s,h,t,r,u])=>all[id]={id,s,h,t,r,u});
-const $=q=>document.querySelector(q),feed=$('#feed'),KEY='bible-scroll-1';
-const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const deal=()=>{const q=mix(quiz.map(x=>x[0])),f=mix(facts.map(x=>x[0])),r=[];while(q.length||f.length){if(q.length)r.push(q.pop());if(f.length)r.push(f.pop())}return r};
-let S={order:deal(),ans:{},saved:[],f:'all',at:null};
-const load=d=>{if(!d||!Array.isArray(d.order))return;S={...S,...d};S.order=S.order.filter(i=>all[i]);Object.keys(all).forEach(i=>S.order.includes(i)||S.order.push(i))};
+const rng=(a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296})(20261223);
+const mix=x=>{x=[...x];for(let i=x.length-1;i>0;i--){const j=rng()*(i+1)|0;[x[i],x[j]]=[x[j],x[i]]}return x};
+const Q=mix(quiz.map(x=>x[0])),F=mix(facts.map(x=>x[0])),ORDER=[];
+while(Q.length||F.length){if(Q.length)ORDER.push(Q.shift());if(F.length)ORDER.push(F.shift())}
+const DAYS=[];for(let i=0;i<ORDER.length;i+=PER_DAY)DAYS.push(ORDER.slice(i,i+PER_DAY));
+if(DAYS.length>1&&DAYS[DAYS.length-1].length<MIN_LAST)DAYS[DAYS.length-2].push(...DAYS.pop());
+// ---------- Saved progress (on this phone only) ----------
+const KEY='scripture-scroll-2';
+let S={welcomed:false,done:{},ans:{},pos:{},saved:[]};
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d=='object')S={...S,...d}}catch{}
+if(!S.migrated){try{const o=JSON.parse(localStorage.getItem('bible-scroll-1'));if(o&&Array.isArray(o.saved))S.saved=[...new Set([...S.saved,...o.saved])]}catch{}S.migrated=1}
+S.saved=S.saved.filter(i=>all[i]);
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-const score=()=>{const a=Object.entries(S.ans),n=a.filter(([,v])=>v===0).length;return a.length?`${n} of ${a.length} right`:'Tap an answer to start'};
-const body=c=>{const a=S.ans[c.id],done=a!==undefined,on=S.saved.includes(c.id);
-return `<p class="kind">${c.quiz?(done?(a===0?'Correct':'Not quite'):'Trivia'):'Did you know?'}</p><h2>${c.h}</h2>`+
-(c.quiz?`<div class="opts">${c.o.map(([k,t])=>`<button data-k="${k}" ${done?'disabled':''} class="${done?(k===0?'yes':k===a?'no':''):''}"><span>${t}</span>${done&&k===0?'<span>Correct answer</span>':done&&k===a?'<span>Your answer</span>':''}</button>`).join('')}</div>`:'')+
-(!c.quiz||done?`<p>${c.t}</p><p class="ref">${c.u?`<a href="${c.u}" target="_blank" rel="noopener">${c.r.split('; ')[0]}</a>${c.r.includes('; ')?'; '+c.r.split('; ').slice(1).join('; '):''}`:c.r}</p>${/\d:\d|^(Psalm|Obadiah|Book of) /.test(c.r)?'<p class="note">Paraphrased. Look up the verse in your own Bible.</p>':''}`:'')+
-`<div class="act"><button data-save aria-pressed="${on}">${on?'Bookmarked':'Bookmark'}</button><button class="next" data-next>Next</button></div>`};
-const list=()=>S.order.filter(i=>S.f==='all'||(S.f==='saved'?S.saved.includes(i):S.f==='quiz'?all[i].quiz:!all[i].quiz));
-const head=()=>{$('#score').textContent=score();document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.f))};
-const draw=()=>{const l=list();
-feed.innerHTML=l.map(i=>{const c=all[i],[col,art]=pic(c.s);return `<section class="card" data-id="${i}" style="--c:${col}"><div class="art">${wrap(art)}</div><div class="txt">${body(c)}</div></section>`}).join('')+
-(S.f==='saved'&&!l.length?`<section class="card end" style="--c:#123f7a"><h2>No bookmarks yet</h2><p>Tap Bookmark on any card to keep it here.</p><button data-all>Back to the feed</button></section>`:
-S.f==='saved'?'':`<section class="card end" style="--c:#123f7a"><h2>You reached the end</h2><p>Explanations are paraphrased. Look up the verses in your own Bible.</p><p>Unlike social media, this feed stops. Good place to put the phone down, or go again.</p><button data-again>Shuffle and start over</button></section>`);
-head();const el=S.at&&feed.querySelector(`[data-id="${S.at}"]`);feed.scrollTop=el?el.offsetTop-feed.offsetTop:0};
-const go=d=>{const c=[...feed.children],y=feed.scrollTop+feed.offsetTop;let i=0;c.forEach((e,k)=>{if(e.offsetTop<=y+20)i=k});
-c[Math.max(0,Math.min(c.length-1,i+d))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-feed.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-if('next' in b.dataset)return go(1);
-if('all' in b.dataset){S.f='all';keep();return draw()}
-if('again' in b.dataset){S.order=deal();S.ans={};S.at=null;keep();return draw()}
-const card=b.closest('.card'),id=card.dataset.id;let sel='.next';
-if(b.dataset.k)S.ans[id]=+b.dataset.k;
-else{S.saved=S.saved.includes(id)?S.saved.filter(x=>x!==id):[...S.saved,id];sel='[data-save]'}
-keep();card.querySelector('.txt').innerHTML=body(all[id]);head();card.querySelector(sel).focus({preventScroll:true})});
-$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.f=b.dataset.f;keep();draw()}});
-let tm;feed.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const y=feed.scrollTop+feed.offsetTop;const c=[...feed.children].find(e=>Math.abs(e.offsetTop-y)<40);if(c){S.at=c.dataset.id||null;keep()}},150)});
-addEventListener('keydown',e=>{const d={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1}[e.key];if(d){e.preventDefault();go(d)}});
-const start=d=>{try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}load(d);draw()};
-start();
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const unlocked=()=>{let n=1;while(n<DAYS.length&&S.done[n]&&S.done[n]<today())n++;return n};
+const current=()=>{const u=unlocked();for(let d=1;d<=u;d++)if(!S.done[d])return d;return 0};
+const mins=n=>Math.max(1,Math.round(n*SEC/60));
+const cotd=()=>{let h=7;for(const c of today())h=(h*31+c.charCodeAt(0))%1000003;return ORDER[h%ORDER.length]};
+const score=(ids,ans)=>{const q=ids.filter(i=>all[i].quiz&&ans[i]!==undefined);return[q.filter(i=>ans[i]===0).length,q.length]};
+const plural=(n,w)=>n+' '+w+(n==1?'':'s');
+// ---------- Drawing ----------
+const app=document.getElementById('app');
+const svg=s=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
+const hero=n=>{const[c,a]=pic(n);return`<div class="hero" style="background:${c}">${svg(a)}</div>`};
+const gearI='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>';
+const backI='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+const top=t=>`<div class="bar"><button class="icon" data-go="home" aria-label="Back to Today">${backI}</button><p class="brand">${t}</p></div>`;
+let V={v:'home'},tmp={},sheet=false,confirmReset=false;
+const welcome=()=>`<div class="scroll">${hero('star')}<div class="pad"><p class="lab">Welcome</p><h1>Scripture Scroll</h1>
+<p style="font-size:18px">Bible trivia and surprising facts, to scroll instead of social media.</p>
+<p class="tile">A new set unlocks every day, about ${mins(PER_DAY)} minutes. Then it stops.</p>
+<p class="tile">Miss a day? It waits for you. No streaks, no guilt.</p>
+<p class="tile">Explanations are paraphrased. Look up the verses in your own Bible.</p>
+<button class="big" data-go="start" style="margin-top:8px">Start Day 1</button></div></div>`;
+const home=()=>{
+ if(!S.welcomed)return welcome();
+ const d=current(),u=unlocked(),c=all[cotd()];let pic1='hills',body;
+ if(d){const ids=DAYS[d-1],n=ids.length,p=Math.min(S.pos[d]||0,n);
+  if(p>0){const[r,t]=score(ids.slice(0,p),S.ans),bm=ids.filter(i=>S.saved.includes(i)).length;pic1='';
+   body=`<p class="lab">Day ${d}</p><h1>Welcome back</h1><p class="mute">You stopped at card ${p} of ${n}. About ${plural(mins(n-p),'minute')} left.</p>
+<div class="track" role="img" aria-label="${p} of ${n} cards seen"><i style="width:${p/n*100}%"></i></div>
+<div class="row3"><p class="tile"><b>${p}</b><span>cards seen</span></p><p class="tile"><b>${r}</b><span>of ${t} right</span></p><p class="tile"><b>${bm}</b><span>bookmarked</span></p></div>
+<button class="big" data-go="day">Continue</button>`}
+  else body=`<p class="lab">Day ${d}</p><h1>Today’s set is ready</h1><p class="mute">${n} new cards · about ${plural(mins(n),'minute')}</p><button class="big" data-go="day">Start</button>`}
+ else{pic1='sunrise';body=u<DAYS.length?`<p class="lab">Day ${u} complete</p><h1>See you tomorrow</h1><p class="mute">Day ${u+1} unlocks tomorrow. Good place to put the phone down.</p>`:`<p class="lab">All ${DAYS.length} days complete</p><h1>You’re all caught up</h1><p class="mute">New days are on the way. In the meantime, replay any day you like.</p>`}
+ return`<div class="bar"><p class="brand">Scripture Scroll</p><button class="icon" data-go="settings" aria-label="Settings">${gearI}</button></div>
+<div class="scroll">${pic1?hero(pic1):''}<div class="pad">${body}
+<button class="cotd" data-go="one"><span>Card of the day · same for everyone</span><strong>${c.h}</strong></button>
+<div class="row2" style="margin-top:8px"><button class="soft" data-go="past">Past days</button><button class="soft" data-go="saved">Bookmarked${S.saved.length?' ('+S.saved.length+')':''}</button></div></div></div>`};
+const past=()=>{const u=unlocked();let rows='';
+ for(let d=1;d<=u;d++){const ids=DAYS[d-1],[r,t]=score(ids,S.ans),cur=!S.done[d];rows+=`<button data-go="${cur?'day':'replay'}" data-d="${d}">Day ${d}<span>${cur?(S.pos[d]?'In progress':'Not started'):(t?r+' of '+t+' right':plural(ids.length,'card'))}</span></button>`}
+ return top('Past days')+`<div class="scroll"><div class="pad"><p class="mute">Replay any day you’ve unlocked. Replays don’t change your scores.</p><div class="list">${rows}</div></div></div>`};
+const ids=()=>V.mode=='day'||V.mode=='replay'?DAYS[V.d-1]:V.mode=='missed'?DAYS[V.d-1].filter(i=>all[i].quiz&&S.ans[i]!==undefined&&S.ans[i]!==0):V.mode=='saved'?S.saved:[V.id];
+const ans=()=>V.mode=='day'?S.ans:tmp;
+const body=(c,a)=>{const g=a[c.id],done=g!==undefined,on=S.saved.includes(c.id),l=V.list,last=l.indexOf(c.id)==l.length-1;
+ const verse=/\d:\d|^(Psalm|Obadiah|Book of) /.test(c.r),parts=c.r.split('; ');
+ const ref=c.u?`<a href="${c.u}" target="_blank" rel="noopener">${parts[0]}</a>${parts.length>1?'; '+parts.slice(1).join('; '):''}`:c.r;
+ return`<p class="kind">${c.quiz?(done?(g===0?'Correct':'Not quite'):'Trivia'):'Did you know?'}</p><h2>${c.h}</h2>`+
+ (c.quiz?`<div class="opts">${c.o.map(([k,t])=>`<button data-k="${k}" ${done?'disabled':''} class="${done?(k===0?'yes':k===g?'no':''):''}"><span>${t}</span>${done&&k===0?'<span class="tag">Right</span>':done&&k===g?'<span class="tag">Your pick</span>':''}</button>`).join('')}</div>`:'')+
+ (!c.quiz||done?`<p>${c.t}</p><p class="ref">${ref}</p>${verse?'<p class="pnote">Paraphrased. Look up the verse in your own Bible.</p>':''}`:'')+
+ `<div class="act"><button data-save aria-pressed="${on}">${on?'Bookmarked':'Bookmark'}</button><button class="next" data-next>${last?'Finish':'Next'}</button></div>`};
+const titles={day:d=>'Day '+d,replay:d=>'Day '+d+' replay',missed:()=>'Review missed',saved:()=>'Bookmarked',one:()=>'Card of the day'};
+const feed=()=>{const l=V.list=ids(),a=ans(),n=l.length;
+ const end=V.mode=='day'?`<h2>That’s all ${n} cards for Day ${V.d}</h2><button class="big" data-go="finish">Finish Day ${V.d}</button>`:n?`<h2>That’s the last one</h2><button class="big" data-go="home">Back to Today</button>`:`<h2>${V.mode=='saved'?'No bookmarks yet':'Nothing to review'}</h2><p>${V.mode=='saved'?'Tap Bookmark on any card to keep it here.':'You got them all right.'}</p><button class="big" data-go="home">Back to Today</button>`;
+ return`<div class="bar"><button class="icon" data-go="home" aria-label="Back to Today">${backI}</button><div class="prog"><div><b>${titles[V.mode](V.d)}</b><span id="cnt">${n>1?'Card 1 of '+n:''}</span></div>${n>1?'<div class="track" role="img" id="pbar" aria-label="progress"><i style="width:0"></i></div>':''}</div></div>
+<main id="feed" tabindex="-1" aria-label="Cards">${l.map(i=>{const c=all[i],[col,art]=pic(c.s);return`<section class="card" data-id="${i}"><div class="art" style="background:${col}">${svg(art)}</div><div class="txt">${body(c,a)}</div></section>`}).join('')}
+<section class="card endc">${end}</section></main>`};
+const doneV=()=>{const d=V.d,l=DAYS[d-1],[r,t]=score(l,S.ans),bm=l.filter(i=>S.saved.includes(i)).length,miss=t-r;
+ return`<div class="scroll done">${hero('sunrise')}<div class="pad"><p class="lab">Day ${d} complete</p><h1>You’re done for today</h1>
+<p class="mute">${d<DAYS.length?`Good place to put the phone down. Day ${d+1} unlocks tomorrow.`:'That’s every day for now. New days are on the way.'}</p>
+<div class="row2"><p class="tile"><b>${r} of ${t}</b><span>trivia right</span></p><p class="tile"><b>${bm}</b><span>${bm==1?'card':'cards'} bookmarked</span></p></div>
+${miss?`<button class="big" data-go="missed" data-d="${d}">Review the ${miss} I missed</button>`:''}<button class="soft" data-go="saved" style="border-radius:26px">See my bookmarks</button>
+<button class="textlink" data-go="home">Back to Today</button></div></div>`};
+const sheetV=()=>`<div class="sheet" data-go="close"><div role="dialog" aria-modal="true" aria-label="Settings"><h2>Settings</h2>
+<p class="mute">A new set of about ${PER_DAY} cards unlocks each day after you finish the one before. Your progress and bookmarks are saved on this device.</p>
+<p class="mute">Explanations are paraphrased. Look up the verses in your own Bible.</p>
+<button class="soft ${confirmReset?'warn':''}" data-go="reset">${confirmReset?'Tap again to erase your progress':'Start over from Day 1'}</button>
+<button class="big" data-go="close">Close</button></div></div>`;
+let tm,cardEls=[];
+const render=(focus)=>{app.innerHTML=(V.v=='home'?home():V.v=='past'?past():V.v=='done'?doneV():feed())+(sheet?sheetV():'');
+ if(V.v=='feed'){const f=document.getElementById('feed');cardEls=[...f.children];const s=V.mode=='day'?Math.min(S.pos[V.d]||0,V.list.length-1):0;
+  if(s>0)f.scrollTop=cardEls[s].offsetTop-f.offsetTop;onScroll();f.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(onScroll,80)});if(focus)f.focus({preventScroll:true})}
+ else if(focus){const h=app.querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}};
+const idx=()=>{const f=document.getElementById('feed'),y=f.scrollTop+f.offsetTop;let i=0;cardEls.forEach((e,k)=>{if(e.offsetTop<=y+40)i=k});return i};
+const onScroll=()=>{const n=V.list.length,i=Math.min(idx(),n-1),cnt=document.getElementById('cnt'),b=document.querySelector('#pbar i');
+ if(cnt&&n>1)cnt.textContent='Card '+(i+1)+' of '+n;if(b)b.style.width=((i+1)/n*100)+'%';
+ if(V.mode=='day'&&n){S.pos[V.d]=Math.max(S.pos[V.d]||0,i+1);keep()}};
+const go=d=>{const i=idx(),t=cardEls[Math.max(0,Math.min(cardEls.length-1,i+d))];t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const nav=(v,focus=true)=>{V=v;tmp={};render(focus)};
+app.addEventListener('click',e=>{const b=e.target.closest('button,[data-go]');if(!b||e.target.closest('a'))return;const g=b.dataset.go,dd=+b.dataset.d;
+ if(g){if(g=='close'&&b.classList.contains('sheet')&&e.target!==b)return;
+  if(g=='start'){S.welcomed=true;keep();return nav({v:'home'})}
+  if(g=='home')return nav({v:'home'});
+  if(g=='day')return nav({v:'feed',mode:'day',d:dd||current()});
+  if(g=='replay')return nav({v:'feed',mode:'replay',d:dd});
+  if(g=='missed')return nav({v:'feed',mode:'missed',d:dd});
+  if(g=='saved')return nav({v:'feed',mode:'saved'});
+  if(g=='one')return nav({v:'feed',mode:'one',id:cotd()});
+  if(g=='past')return nav({v:'past'});
+  if(g=='finish'){S.done[V.d]=S.done[V.d]||today();S.pos[V.d]=V.list.length;keep();return nav({v:'done',d:V.d})}
+  if(g=='settings'){sheet=true;confirmReset=false;return render(true)}
+  if(g=='close'){sheet=false;return render()}
+  if(g=='reset'){if(!confirmReset){confirmReset=true;return render()}S={welcomed:true,done:{},ans:{},pos:{},saved:S.saved,migrated:1};keep();sheet=false;return nav({v:'home'})}
+  return}
+ if(V.v!='feed')return;
+ const card=b.closest('.card');if(!card||!card.dataset.id)return;const id=card.dataset.id;
+ if('next' in b.dataset){const l=V.list;if(l.indexOf(id)==l.length-1){if(V.mode=='day'){S.done[V.d]=S.done[V.d]||today();S.pos[V.d]=l.length;keep();return nav({v:'done',d:V.d})}return nav({v:'home'})}return go(1)}
+ let sel='.next';
+ if(b.dataset.k!==undefined){ans()[id]=+b.dataset.k}
+ else if('save' in b.dataset){S.saved=S.saved.includes(id)?S.saved.filter(x=>x!==id):[...S.saved,id];sel='[data-save]'}
+ else return;
+ keep();card.querySelector('.txt').innerHTML=body(all[id],ans());card.querySelector(sel).focus({preventScroll:true})});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&sheet){sheet=false;render()}
+ if(V.v=='feed'&&!sheet){const d={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1}[e.key];if(d){e.preventDefault();go(d)}}});
+render();
 }
 </script>
 </body>
