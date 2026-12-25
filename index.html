@@ -70,6 +70,7 @@ h2{margin:0 0 10px;font:800 clamp(23px,6.6vw,28px)/1.14 Alegreya,Georgia,serif;t
 .sheet>div{width:100%;background:#fff;border-radius:20px 20px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
 .sheet p{margin:0}.sheet h2{margin:0}
 .warn{background:#f6d9d4!important;color:#7a1f16}
+@media (max-height:720px){.art{min-height:48px}.kind{font-size:14px}h2{font-size:21px;margin-bottom:6px}.txt{padding:10px 16px calc(10px + env(safe-area-inset-bottom))}.txt p{margin-bottom:5px;font-size:15.5px;line-height:1.38}.opts{gap:6px;margin-bottom:6px}.opts button{min-height:40px;padding:6px 12px}.pnote{font-size:13px!important}.act{margin-top:6px}.act button{min-height:42px}.ref a{padding:2px 0}}
 </style>
 </head>
 <body>
@@ -278,7 +279,7 @@ const ids=()=>V.mode=='day'||V.mode=='replay'?DAYS[V.d-1]:V.mode=='missed'?DAYS[
 const ans=()=>V.mode=='day'?S.ans:tmp;
 const body=(c,a)=>{const g=a[c.id],done=g!==undefined,on=S.saved.includes(c.id),l=V.list,last=l.indexOf(c.id)==l.length-1;
  const verse=/\d:\d|^(Psalm|Obadiah|Book of) /.test(c.r),parts=c.r.split('; ');
- const ref=c.u?`<a href="${c.u}" target="_blank" rel="noopener">${parts[0]}</a>${parts.length>1?'; '+parts.slice(1).join('; '):''}`:c.r;
+ const ref=c.u?`<a href="${c.u}" target="_blank" rel="noopener">${parts[0]}</a>${parts.length>1?'<br>'+parts.slice(1).join('; '):''}`:c.r;
  return`<p class="kind">${c.quiz?(done?(g===0?'Correct':'Not quite'):'Trivia'):'Did you know?'}</p><h2>${c.h}</h2>`+
  (c.quiz?`<div class="opts">${c.o.map(([k,t])=>`<button data-k="${k}" ${done?'disabled':''} class="${done?(k===0?'yes':k===g?'no':''):''}"><span>${t}</span>${done&&k===0?'<span class="tag">Right</span>':done&&k===g?'<span class="tag">Your pick</span>':''}</button>`).join('')}</div>`:'')+
  (!c.quiz||done?`<p>${c.t}</p><p class="ref">${ref}</p>${verse?'<p class="pnote">Paraphrased. Look up the verse in your own Bible.</p>':''}`:'')+
