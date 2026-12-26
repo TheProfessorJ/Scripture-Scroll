@@ -282,7 +282,7 @@ const body=(c,a)=>{const g=a[c.id],done=g!==undefined,on=S.saved.includes(c.id),
  const ref=c.u?`<a href="${c.u}" target="_blank" rel="noopener">${parts[0]}</a>${parts.length>1?'<br>'+parts.slice(1).join('; '):''}`:c.r;
  return`<p class="kind">${c.quiz?(done?(g===0?'Correct':'Not quite'):'Trivia'):'Did you know?'}</p><h2>${c.h}</h2>`+
  (c.quiz?`<div class="opts">${c.o.map(([k,t])=>`<button data-k="${k}" ${done?'disabled':''} class="${done?(k===0?'yes':k===g?'no':''):''}"><span>${t}</span>${done&&k===0?'<span class="tag">Right</span>':done&&k===g?'<span class="tag">Your pick</span>':''}</button>`).join('')}</div>`:'')+
- (!c.quiz||done?`<p>${c.t}</p><p class="ref">${ref}</p>${verse?'<p class="pnote">Paraphrased. Look up the verse in your own Bible.</p>':''}`:'')+
+ (!c.quiz||done?`<p>${c.t}</p><p class="ref">${ref}</p>`:'')+
  `<div class="act"><button data-save aria-pressed="${on}">${on?'Bookmarked':'Bookmark'}</button><button class="next" data-next>${last?'Finish':'Next'}</button></div>`};
 const titles={day:d=>'Day '+d,replay:d=>'Day '+d+' replay',missed:()=>'Review missed',saved:()=>'Bookmarked',one:()=>'Card of the day'};
 const feed=()=>{const l=V.list=ids(),a=ans(),n=l.length;
